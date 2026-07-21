@@ -1,0 +1,133 @@
+.programming-slider-wrapper {
+  .programming-slider {
+    position: relative;
+    padding-bottom: 20px;
+    
+    .carousel {
+      .control-dots {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+      }
+      
+      .control-arrow {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border-radius: 50% !important;
+        width: 32px !important;
+        height: 32px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12) !important;
+        backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        z-index: 10 !important;
+        
+        &:hover {
+          background: white !important;
+          box-shadow: 0 6px 25px rgba(0, 0, 0, 0.18) !important;
+        }
+      }
+      
+      .control-prev {
+        left: -8px !important;
+      }
+      
+      .control-next {
+        right: -8px !important;
+      }
+      
+      .slide {
+        background: transparent !important;
+        padding-bottom: 0 !important;
+      }
+    }
+  }
+  
+  .custom-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #cbd5e1;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+    
+    &.active {
+      background-color: #1e40af !important;
+      width: 28px !important;
+      border-radius: 6px !important;
+      box-shadow: 0 2px 10px rgba(30, 64, 175, 0.3) !important;
+      transform: scale(1) !important;
+    }
+    
+    &:hover {
+      background-color: #94a3b8;
+      transform: scale(1.2);
+    }
+    
+    &.active:hover {
+      background-color: #1e40af !important;
+      transform: scale(1.1) !important;
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  .programming-slider-wrapper {
+    .programming-slider {
+      .carousel {
+        .control-arrow {
+          width: 38px !important;
+          height: 38px !important;
+        }
+        .control-prev {
+          left: -12px !important;
+        }
+        .control-next {
+          right: -12px !important;
+        }
+      }
+    }
+    
+    .custom-dot {
+      width: 12px;
+      height: 12px;
+      
+      &.active {
+        width: 32px !important;
+      }
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .programming-slider-wrapper {
+    .programming-slider {
+      .carousel {
+        .control-arrow {
+          width: 44px !important;
+          height: 44px !important;
+        }
+        .control-prev {
+          left: -18px !important;
+        }
+        .control-next {
+          right: -18px !important;
+        }
+      }
+    }
+    
+    .custom-dot {
+      width: 12px;
+      height: 12px;
+      
+      &.active {
+        width: 36px !important;
+      }
+    }
+  }
+}

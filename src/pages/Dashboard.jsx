@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   FaUser, 
   FaCalendarAlt, 
@@ -7,21 +7,23 @@ import {
   FaEdit,
   FaBlog,
   FaComments,
-  FaChartLine
+  FaChartLine,
+  FaShieldAlt
 } from 'react-icons/fa';
 import useAuthStore from '../store/useAuthStore';
-import { useLogout } from '../hooks/useAuth';
 import Button from '../components/common/Button';
 import Skeleton from '../components/common/Skeleton';
 
 const Dashboard = () => {
   const { user } = useAuthStore();
-  const logout = useLogout();
+  const navigate = useNavigate();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleLogout = async () => {
     setIsLoggingOut(true);
-    await logout();
+    const { logout } = useAuthStore.getState();
+    logout();
+    navigate('/');
     setIsLoggingOut(false);
   };
 
@@ -78,6 +80,17 @@ const Dashboard = () => {
             </h1>
 
             <div className="flex items-center gap-4">
+              {/* ✅ Admin Link - শুধু Admin দেখতে পাবে */}
+              {user?.role === 'admin' && (
+                <Link 
+                  to="/admin" 
+                  className="flex items-center gap-1 text-sm bg-blue-50 text-blue-600 px-3 py-1 rounded-lg hover:bg-blue-100 transition-colors"
+                >
+                  <FaShieldAlt />
+                  <span>Admin</span>
+                </Link>
+              )}
+
               <span className="text-sm text-gray-600 hidden sm:block">
                 {user?.name}
               </span>

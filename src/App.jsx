@@ -1,6 +1,6 @@
-import React from 'react';
 import AppRouter from './routes/AppRouter';
 import { Toaster } from 'react-hot-toast';
+import DonationPopup from './components/common/DonationPopup';
 
 function App() {
   return (
@@ -30,6 +30,7 @@ function App() {
           },
         }}
       />
+      <DonationPopup />
     </>
   );
 }
